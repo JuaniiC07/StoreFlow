@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoreFlow — Customer Login &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-indigo': '#4F46E5',
+        'slate-dark': '#0F172A',
+        'slate-light': '#F8FAFC',
+        'status-emerald': '#10B981',
+        'status-amber': '#F59E0B',
+        'status-rose': '#EF4444',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#312E81',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'dark-primary': '#818CF8',
+        'dark-on-primary': '#1E1B4B',
+        'dark-primary-container': '#3730A3',
+        'dark-on-primary-container': '#E0E7FF',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-desktop': '24px',
+        'page-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex items-center justify-center bg-slate-dark/50 p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Split-Screen Auth Modal -->
+    <section data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-4xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <!-- Brand Panel -->
+      <div class="md:col-span-5 bg-slate-dark text-dark-on-surface p-gutter-2xl flex flex-col justify-between gap-gutter-2xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+          </span>
+          <span class="font-headline text-headline-sm">StoreFlow</span>
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Your commerce hub, synced.</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Sign in to track live inventory orders in Mis Pedidos, manage corporate tax IDs, and check out in one click.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm text-dark-on-surface-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-status-emerald text-title-md" aria-hidden="true">verified_user</span>
+          <span>Protected by StoreFlow SSO</span>
+        </div>
+      </div>
+
+      <!-- Form Panel -->
+      <div class="md:col-span-7 p-gutter-2xl flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex gap-gutter-lg">
+            <button type="button" onclick="switchAuth(&#39;login&#39;)" id="tab-login" class="font-headline text-title-md text-light-primary border-b-2 border-light-primary pb-gutter-xs">Sign In</button>
+            <button type="button" onclick="switchAuth(&#39;register&#39;)" id="tab-register" class="font-headline text-title-md text-light-on-surface-variant pb-gutter-xs">Create Account</button>
+          </div>
+          <a href="../storefront-home-desktop/StorefrontHomeDesktop.html" aria-label="Close" class="w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" onsubmit="event.preventDefault(); showAuthSuccess();" class="flex flex-col gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Work Email</span>
+            <input type="email" required value="camila@cafenorte.co" class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Password</span>
+            <input type="password" required value="••••••••••" class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <button type="submit" class="rounded bg-light-primary text-light-on-primary py-gutter-md font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">Sign In to StoreFlow</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" hidden onsubmit="event.preventDefault(); showAuthSuccess();" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Full Name</span>
+            <input type="text" required placeholder="Camila Mendoza" class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Work Email</span>
+            <input type="email" required placeholder="you@company.com" class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Password</span>
+            <input type="password" required placeholder="Minimum 8 characters" class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <button type="submit" class="rounded bg-light-primary text-light-on-primary py-gutter-md font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">Create Customer Account</button>
+        </form>
+
+        <!-- Success State -->
+        <div id="auth-success" hidden class="py-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-success-container text-success inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Signed in as Camila Mendoza</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Your StoreFlow corporate account is active.</p>
+          <a href="../order-history-desktop/OrderHistoryDesktop.html" class="w-full rounded bg-light-primary text-light-on-primary py-gutter-md font-label text-label-lg">Go to Mis Pedidos</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchAuth(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('form-login').hidden = !isLogin;
+      document.getElementById('form-register').hidden = isLogin;
+      document.getElementById('auth-success').hidden = true;
+      document.getElementById('tab-login').className = isLogin
+        ? 'font-headline text-title-md text-light-primary border-b-2 border-light-primary pb-gutter-xs'
+        : 'font-headline text-title-md text-light-on-surface-variant pb-gutter-xs';
+      document.getElementById('tab-register').className = !isLogin
+        ? 'font-headline text-title-md text-light-primary border-b-2 border-light-primary pb-gutter-xs'
+        : 'font-headline text-title-md text-light-on-surface-variant pb-gutter-xs';
+    }
+    function showAuthSuccess() {
+      document.getElementById('form-login').hidden = true;
+      document.getElementById('form-register').hidden = true;
+      document.getElementById('auth-success').hidden = false;
+    }
+  </script>
+
+
+</body></html>
