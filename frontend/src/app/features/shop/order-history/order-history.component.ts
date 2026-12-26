@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { formatPrice } from '../../../core/utils/format-price';
 import { ApiService, Product, Order } from '../../../core/services/api.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-order-history',
@@ -61,7 +62,8 @@ export class OrderHistoryComponent {
 
   constructor(
     private apiService: ApiService,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {
     this.loadOrders();
   }
@@ -71,7 +73,13 @@ export class OrderHistoryComponent {
   }
 
   private loadOrders(): void {
-    this.apiService.getMyOrders()
+    const user = this.authService.user();
+    if (!user) {
+      this.orders.set([]);
+      return;
+    }
+
+    this.apiService.getMyOrders({ userId: user.id })
       .subscribe((response: any) => {
         this.orders.set(response.data || []);
       });
