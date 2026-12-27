@@ -54,7 +54,7 @@ import { ApiService, Product } from '../../../core/services/api.service';
 
                 <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
                   <span>Envío</span>
-                  <span class="font-medium tabular-nums">$0.00</span>
+                  <span class="font-medium tabular-nums">{{ formatPrice(0) }}</span>
                 </div>
 
                 <div class="flex justify-between text-base font-bold text-slate-900 dark:text-white pt-2 border-t border-slate-200 dark:border-slate-600">

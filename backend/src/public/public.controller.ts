@@ -60,7 +60,7 @@ export class PublicController {
     @Body() body: { items: { productId: string; quantity: number }[]; shippingAddress: string; discount?: number; shippingCost?: number },
   ) {
     return this.ordersService.createFromCart(
-      req.user.sub, // userId from JWT
+      req.user.userId, // userId from JWT
       body.items,
       body.shippingAddress,
       body.discount,
@@ -74,6 +74,6 @@ export class PublicController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get authenticated customer orders' })
   async getMyOrders(@Request() req: any, @Query() query: any) {
-    return this.ordersService.findByUserId(req.user.sub, query);
+    return this.ordersService.findByUserId(req.user.userId, query);
   }
 }

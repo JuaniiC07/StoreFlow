@@ -41,8 +41,9 @@ export class OrdersService {
       ];
     }
 
-    const skip = (query.page - 1) * (query.limit || 10);
+    const page = query.page || 1;
     const limit = query.limit || 10;
+    const skip = (page - 1) * limit;
 
     const [total, items] = await Promise.all([
       this.prisma.order.count({ where }),
