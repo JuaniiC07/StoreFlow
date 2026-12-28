@@ -1,4 +1,5 @@
 # StoreFlow - Sistema de Gestión para E-commerce
+<img width="1672" height="941" alt="Readme image" src="https://github.com/user-attachments/assets/af4cc7a4-cb62-4b26-afe9-fb048f5b759c" />
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
