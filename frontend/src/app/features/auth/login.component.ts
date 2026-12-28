@@ -120,20 +120,15 @@ export class LoginComponent implements OnInit {
       next: () => {
         this.isLoading.set(false);
         const user = this.authService.user();
-        
-        // CORRECCIÓN BLINDADA: Si es cliente, siempre va a la tienda, sin importar el returnUrl
-        if (user?.role === 'CLIENT') {
+        const role = typeof user?.role === 'string' ? user.role : (user?.role as any)?.name;
+
+        // CLIENT → tienda pública
+        if (role === 'CLIENT') {
           this.router.navigate(['/shop/catalog']);
           return;
         }
 
-        // Si hay un returnUrl específico, lo usamos
-        if (this.returnUrl !== '/dashboard') {
-          this.router.navigateByUrl(this.returnUrl);
-          return;
-        }
-
-        // Si es admin/empleado y no hay returnUrl, al dashboard
+        // ADMIN / OPERATOR / VIEWER → panel de administración
         this.router.navigate(['/dashboard']);
       },
       error: (err) => {
